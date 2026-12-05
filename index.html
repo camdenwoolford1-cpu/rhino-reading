@@ -220,5 +220,30 @@ document.getElementById('playerFullscreen').addEventListener('click',()=>{
 document.getElementById('toggleSide').addEventListener('click',()=>{
   const side=document.querySelector('.player-side');
   side.style.display=side.style.display==='none'?'':'none';
-});
+});function showSection(section) {
+  document.querySelectorAll('body > section').forEach(s => {
+    s.style.display = 'none';
+  });
+
+  const selected = document.getElementById(section);
+  if (selected) selected.style.display = 'block';
+
+  document.querySelectorAll('nav a').forEach(a => {
+    a.classList.remove('active');
+    if (a.textContent.trim().toLowerCase() === section) {
+      a.classList.add('active');
+    }
+  });
+}
+
+function openBrowserSite() {
+  let url = document.getElementById('browserUrl').value.trim();
+
+  if (!url) return;
+  if (!/^https?:\/\//i.test(url)) {
+    url = 'https://' + url;
+  }
+
+  document.getElementById('browserFrame').src = url;
+}
 </script></body></html>
