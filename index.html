@@ -81,7 +81,19 @@ aside{position:sticky;top:88px;align-self:start;height:calc(100vh - 100px)}aside
 
 <div id="playerModal" role="dialog" aria-modal="true" aria-label="Game player"><div class="playerbox"><div class="playerhead"><div><h2 id="playerTitle">Game</h2><div class="playhint">Playing inside Rhino Reading</div></div><div class="playeractions"><button class="playerbtn secondary" id="fullscreenBtn">⛶ Fullscreen</button><button class="playerbtn" id="backBtn">← Back to games</button></div></div><div class="framewrap" id="frameWrap"><div id="playerPrompt" style="max-width:650px;padding:28px;text-align:center"><div style="font-size:38px;margin-bottom:8px">🎮</div><b>Game link needed</b><p class="playerhelp">This gallery has the game artwork, but it doesn't include the playable game files or embed links. Paste a game URL that allows embedding to load it here.</p><div class="urlrow"><input id="gameUrl" type="url" placeholder="https://example.com/game" aria-label="Game URL"><button class="playerbtn" id="loadGameBtn">Load game</button></div><p class="playerhelp">Some game sites block embedding. If a game refuses to load, its provider must offer an embed link or permission.</p></div><iframe id="gameFrame" title="Embedded game" allow="fullscreen; autoplay; gamepad" referrerpolicy="strict-origin-when-cross-origin" style="display:none"></iframe></div></div></div>
 <script>
-const cards=[...document.querySelectorAll('.game')];
+const cards=[...document.querySelectorAll('.game')].filter(card =>
+  ['Brotato','Cookie Clicker'].includes(card.dataset.name)
+);
+document.querySelectorAll('.game').forEach(card => {
+  if (!cards.includes(card)) card.remove();
+});
+
+const retroCard=document.createElement('article');
+retroCard.className='game';
+retroCard.dataset.name='Retro Bowl';
+retroCard.innerHTML='<div style="aspect-ratio:235/150;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#174c35;color:white"><span style="font-size:42px">🏈</span><strong>RETRO BOWL</strong></div><div class="caption"><span>Retro Bowl</span><button class="heart">♡</button></div>';
+document.getElementById('games').appendChild(retroCard);
+cards.push(retroCard);
 const galleryPanel=document.querySelector('.panel');
 const hero=document.querySelector('.hero');
 const player=document.getElementById('playerView');
