@@ -231,13 +231,19 @@ document.getElementById('toggleSide').addEventListener('click',()=>{
   side.style.display=side.style.display==='none'?'':'none';
 function showSection(section) {
   const gameGallery = document.querySelector('.panel');
+  const browser = document.getElementById('browser');
+  const hero = document.querySelector('.hero');
 
   if (gameGallery) {
     gameGallery.style.display =
       section === 'games' || section === 'home' ? 'block' : 'none';
   }
 
-  const browser = document.getElementById('browser');
+  if (hero) {
+    hero.style.display =
+      section === 'games' || section === 'home' ? 'block' : 'none';
+  }
+
   if (browser) {
     browser.style.display = section === 'browser' ? 'block' : 'none';
   }
