@@ -41,7 +41,24 @@ aside{position:sticky;top:88px;align-self:start;height:calc(100vh - 100px)}aside
 @media(max-width:900px){.player-view.active{grid-template-columns:1fr}.game-screen{height:65vh;min-height:360px}.player-side{display:grid;grid-template-columns:1fr 1fr}.player-toolbar{grid-column:span 2}}
 @media(max-width:600px){.player-side{display:flex}.player-toolbar{grid-column:auto}.game-screen{height:55vh;min-height:300px}}
 </style></head><body>
-<header><div class="logo">RHINO Reading</div><nav><a class="active" href="#">Home</a><a href="#">Chat</a><a href="#">Movies &amp; TV</a><a href="#">AI Chat</a><a href="#">Request</a><a href="#proxy">Proxy</a><a href="#">Apps</a></nav><div class="right"><a class="pill" href="#">Log in</a><a class="pill" href="#" aria-label="Settings">⚙</a></div></header>
+<header>
+  <div class="logo">RHINO Reading</div>
+  <nav>
+    <a class="active" href="#" onclick="showSection('home')">Home</a>
+    <a href="#" onclick="showSection('games')">Games</a>
+    <a href="#" onclick="showSection('browser')">Browser</a>
+    <a href="#">Chat</a>
+    <a href="#">Movies &amp; TV</a>
+    <a href="#">AI Chat</a>
+    <a href="#">Request</a>
+    <a href="#proxy">Proxy</a>
+    <a href="#">Apps</a>
+  </nav>
+  <div class="right">
+    <a class="pill" href="#">Log in</a>
+    <a class="pill" href="#" aria-label="Settings">⚙</a>
+  </div>
+</header>
 <main><aside><input id="search" type="search" placeholder="⌕  Search games" aria-label="Search games">
 <div class="sideitem"><div class="ico">▣</div><div><b>Movies &amp; TV</b><small>Browse your movie and television library.</small></div></div>
 <div class="sideitem"><div class="ico">▤</div><div><b>Live Chat</b><small>Join conversations with people across your community.</small></div></div>
