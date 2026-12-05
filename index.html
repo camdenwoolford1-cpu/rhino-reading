@@ -59,14 +59,7 @@ aside{position:sticky;top:88px;align-self:start;height:calc(100vh - 100px)}aside
     <a class="pill" href="#" aria-label="Settings">⚙</a>
   </div>
 </header>
-  <section id="home">
-</section>
-
-<section id="games" style="display:none;">
-  <h1>Games</h1>
-  <p>Brotato • Cookie Clicker • Retro Bowl</p>
-  <div id="gamesContent"></div>
-</section>
+ 
 
 <section id="browser" style="display:none;">
   <h1>Browser</h1>
@@ -220,13 +213,18 @@ document.getElementById('playerFullscreen').addEventListener('click',()=>{
 document.getElementById('toggleSide').addEventListener('click',()=>{
   const side=document.querySelector('.player-side');
   side.style.display=side.style.display==='none'?'':'none';
-});function showSection(section) {
-  document.querySelectorAll('body > section').forEach(s => {
-    s.style.display = 'none';
-  });
+function showSection(section) {
+  const gameGallery = document.querySelector('.panel');
 
-  const selected = document.getElementById(section);
-  if (selected) selected.style.display = 'block';
+  if (gameGallery) {
+    gameGallery.style.display =
+      section === 'games' || section === 'home' ? 'block' : 'none';
+  }
+
+  const browser = document.getElementById('browser');
+  if (browser) {
+    browser.style.display = section === 'browser' ? 'block' : 'none';
+  }
 
   document.querySelectorAll('nav a').forEach(a => {
     a.classList.remove('active');
@@ -235,7 +233,6 @@ document.getElementById('toggleSide').addEventListener('click',()=>{
     }
   });
 }
-
 function openBrowserSite() {
   let url = document.getElementById('browserUrl').value.trim();
 
